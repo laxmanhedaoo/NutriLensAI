@@ -1,0 +1,259 @@
+{
+  "south-thali": {
+    "status": "recognized",
+    "items": [
+      {
+        "food_id": "steamed-rice",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 1.5,
+        "confidence": 0.94,
+        "marker": {
+          "x": 0.418,
+          "y": 0.635
+        }
+      },
+      {
+        "food_id": "dal-ghee",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 0.5,
+        "confidence": 0.86,
+        "marker": {
+          "x": 0.547,
+          "y": 0.495
+        }
+      },
+      {
+        "food_id": "kadhi",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 1,
+        "confidence": 0.69,
+        "marker": {
+          "x": 0.48,
+          "y": 0.186
+        }
+      },
+      {
+        "food_id": "keerai-kootu",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 1,
+        "confidence": 0.62,
+        "marker": {
+          "x": 0.678,
+          "y": 0.207
+        }
+      },
+      {
+        "food_id": "sambar",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 1,
+        "confidence": 0.84,
+        "marker": {
+          "x": 0.825,
+          "y": 0.37
+        }
+      },
+      {
+        "food_id": "raita",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 1,
+        "confidence": 0.86,
+        "marker": {
+          "x": 0.818,
+          "y": 0.587
+        }
+      },
+      {
+        "food_id": "brinjal-curry",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 1,
+        "confidence": 0.78,
+        "marker": {
+          "x": 0.731,
+          "y": 0.733
+        }
+      },
+      {
+        "food_id": "roti",
+        "label": null,
+        "portion_unit": "roti",
+        "quantity": 2,
+        "confidence": 0.94,
+        "marker": {
+          "x": 0.511,
+          "y": 0.864
+        }
+      },
+      {
+        "food_id": "aloo-methi",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 1,
+        "confidence": 0.73,
+        "marker": {
+          "x": 0.303,
+          "y": 0.77
+        }
+      },
+      {
+        "food_id": "carrot-poriyal",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 1,
+        "confidence": 0.81,
+        "marker": {
+          "x": 0.15,
+          "y": 0.599
+        }
+      },
+      {
+        "food_id": "aloo-sabzi",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 1,
+        "confidence": 0.88,
+        "marker": {
+          "x": 0.177,
+          "y": 0.405
+        }
+      },
+      {
+        "food_id": "papad",
+        "label": null,
+        "portion_unit": "piece",
+        "quantity": 1,
+        "confidence": 0.9,
+        "marker": {
+          "x": 0.129,
+          "y": 0.077
+        }
+      },
+      {
+        "food_id": null,
+        "label": "Purple vegetable dish",
+        "portion_unit": null,
+        "quantity": 1,
+        "confidence": 0.34,
+        "marker": {
+          "x": 0.292,
+          "y": 0.232
+        }
+      }
+    ]
+  },
+  "north-thali": {
+    "status": "recognized",
+    "items": [
+      {
+        "food_id": "steamed-rice",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 1.5,
+        "confidence": 0.96,
+        "marker": {
+          "x": 0.517,
+          "y": 0.519
+        }
+      },
+      {
+        "food_id": "paneer-butter-masala",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 1,
+        "confidence": 0.74,
+        "marker": {
+          "x": 0.359,
+          "y": 0.16
+        }
+      },
+      {
+        "food_id": "dal-makhani",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 1,
+        "confidence": 0.8,
+        "marker": {
+          "x": 0.654,
+          "y": 0.16
+        }
+      },
+      {
+        "food_id": "kadhi",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 1,
+        "confidence": 0.58,
+        "marker": {
+          "x": 0.882,
+          "y": 0.35
+        }
+      },
+      {
+        "food_id": "chole",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 1,
+        "confidence": 0.66,
+        "marker": {
+          "x": 0.882,
+          "y": 0.61
+        }
+      },
+      {
+        "food_id": "gulab-jamun",
+        "label": null,
+        "portion_unit": "piece",
+        "quantity": 2,
+        "confidence": 0.83,
+        "marker": {
+          "x": 0.122,
+          "y": 0.361
+        }
+      },
+      {
+        "food_id": "roti",
+        "label": null,
+        "portion_unit": "roti",
+        "quantity": 2,
+        "confidence": 0.9,
+        "marker": {
+          "x": 0.116,
+          "y": 0.667
+        }
+      },
+      {
+        "food_id": "raita",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 1,
+        "confidence": 0.87,
+        "marker": {
+          "x": 0.363,
+          "y": 0.778
+        }
+      },
+      {
+        "food_id": "kachumber-salad",
+        "label": null,
+        "portion_unit": "katori",
+        "quantity": 1,
+        "confidence": 0.85,
+        "marker": {
+          "x": 0.696,
+          "y": 0.835
+        }
+      }
+    ]
+  },
+  "blurry": {
+    "status": "unrecognized",
+    "reason": "The photo is too blurry to identify the food.",
+    "items": []
+  }
+}

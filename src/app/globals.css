@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* shadcn/ui semantic tokens → NutriLens values (DESIGN.md) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/* NutriLens brand palette (DESIGN.md §2) */
+@theme {
+  --color-leaf: #136b3e;
+  --color-fresh: #18804a;
+  --color-curry: #173a2a;
+  --color-moss: #2f5a45;
+  --color-mint: #ddefe3;
+  --color-mint-strong: #7bc79a;
+  --color-turmeric: #d99a2b;
+  --color-turmeric-light: #f1d9a6;
+  --color-turmeric-lightest: #fbf5e8;
+  --color-protein: #2f6db5;
+  --color-carbs: #e07b39;
+  --color-fat: #8e5fa8;
+  --color-fibre: #6b8e3a;
+  --color-chapati: #ece7dd;
+  --color-cool: #f9f9f9;
+  --color-ink: #111111;
+  --color-warning: #e5a100;
+  --color-warning-text: #8a5f00;
+  --color-hair: #e7e7e7;
+  --shadow-card: 0 0 0.5px rgba(0, 0, 0, 0.14), 0 1px 1px rgba(0, 0, 0, 0.24);
+  --shadow-nav: 0 -1px 3px rgba(0, 0, 0, 0.08), 0 -2px 2px rgba(0, 0, 0, 0.04);
+  --shadow-scan: 0 0 6px rgba(0, 0, 0, 0.24), 0 8px 12px rgba(0, 0, 0, 0.14);
+  --shadow-sheet: 0 -8px 24px rgba(0, 0, 0, 0.12);
+  --animate-scanline: scanline 1.6s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes scanline {
+    from { top: 8%; }
+    to { top: 92%; }
+  }
+  @keyframes shimmer {
+    to { background-position: -200% 0; }
+  }
+}
+
+:root {
+  --background: #f6f3ec;
+  --foreground: rgba(0, 0, 0, 0.87);
+  --card: #ffffff;
+  --card-foreground: rgba(0, 0, 0, 0.87);
+  --popover: #ffffff;
+  --popover-foreground: rgba(0, 0, 0, 0.87);
+  --primary: #18804a;
+  --primary-foreground: #ffffff;
+  --secondary: #ddefe3;
+  --secondary-foreground: #136b3e;
+  --muted: #ece7dd;
+  --muted-foreground: rgba(0, 0, 0, 0.58);
+  --accent: #ddefe3;
+  --accent-foreground: #136b3e;
+  --destructive: #c62f22;
+  --border: #d6dbde;
+  --input: #d6dbde;
+  --ring: #18804a;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    background: #e9e4d8;
+  }
+  body {
+    @apply text-foreground;
+    letter-spacing: -0.01em;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
