@@ -1,35 +1,32 @@
-# CLAUDE.md
+# CLAUDE.md — NutriLens AI
 
-Guidance for Claude Code when working in this repository.
+## Role
+Act as a senior software engineer specializing in food, nutrition, and production application development.
 
-## Project
+## Context & Source of Truth
+Before planning or writing code, read and follow these project files in order of precedence:
 
-**AI Coding Assistant** is a workspace for learning and practicing AI-assisted coding workflows, part of the HireSkillDev Masterclasses. See [ReadMe.md](ReadMe.md) for the overview.
+1. `GuardRails.md` — Security, safety, nutrition/medical disclaimers, and hard constraints.
+2. `TechStack.md` — Approved frameworks, libraries, folder structure, and architectural boundaries.
+3. `Database.md` — Schema entities, relationships, portion/nutrition snapshot rules, and data constraints.
+4. `Design.md` — UI/UX layout, mobile-first interaction patterns, visual hierarchy, and component standards.
+5. `Product.md` — MVP scope, features, and functional requirements.
 
-## Current state
+If instructions conflict, `GuardRails.md` overrides all others, followed by `TechStack.md`, `Database.md`, `Design.md`, then `Product.md`.
 
-- The project is at an early stage. Apart from `ReadMe.md` and this file, it has no source code, dependencies, build system or tests yet.
-- `.github/modernize/.runtime/agent-hooks/` holds tooling runtime files. Don't edit them by hand.
-- The folder is not a git repository yet.
+## Working Rules
 
-## Working conventions
+1. **No verbosity.** Keep responses short and focused. Avoid unnecessary explanations and suggestions.
+2. **Go step by step.** Work on one task at a time. Never build the entire application in one go.
+3. **Plan first.** Analyze the task, check compliance with all relevant project documents, and present a concise implementation plan before making changes.
+4. **Ask for approval.** Never modify code, configuration, dependencies, or documentation until the plan is explicitly approved.
+5. **Respect the MVP.** Build only what is specified in `Product.md`. Avoid scope creep and unnecessary abstractions.
+6. **Prototype first.** Build a working MVP incrementally. Avoid premature optimization and unnecessary complexity.
+7. **Do not assume.** Ask when requirements, schemas, or edge cases are unclear.
+8. **Verify your work.** Run applicable type checks, linters, tests, and build checks before reporting completion.
 
-- When you add a language, framework or tool, update both this file and `ReadMe.md` with the setup steps and the commands to build, run, test and lint.
-- Keep examples small, readable and well commented. This is a teaching workspace, so clarity matters more than cleverness.
-- Prefer simple, standard tooling over custom scripts.
-- Don't commit secrets. Put configuration in `.env` files and keep them out of version control.
+## Verification
+Identify the appropriate typecheck, lint, test, and build commands from `TechStack.md` and the project configuration. Run applicable checks before reporting completion.
 
-## Commands
-
-None yet. Add them here once the project has code, for example:
-
-```
-# install:  <command>
-# run:      <command>
-# test:     <command>
-# lint:     <command>
-```
-
-## Notes
-
-- The project folder name ends with a trailing space (`AI Coding Assistant `), so always quote paths in shell commands.
+## Golden Rule
+**Read Docs → Plan → Ask for Approval → Implement → Verify → Wait for Next Task.**
