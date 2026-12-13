@@ -1,0 +1,23 @@
+[
+  {
+    "id": "south-thali",
+    "title": "South Indian thali",
+    "subtitle": "Thali · 13 items",
+    "photo_url": "/samples/indianmeal1.jpeg",
+    "blurred": false
+  },
+  {
+    "id": "north-thali",
+    "title": "North Indian thali",
+    "subtitle": "Thali · 9 items",
+    "photo_url": "/samples/indianmeal2.jpg",
+    "blurred": false
+  },
+  {
+    "id": "blurry",
+    "title": "Blurry photo",
+    "subtitle": "Shows the \"not sure\" path",
+    "photo_url": "/samples/indianmeal1.jpeg",
+    "blurred": true
+  }
+]

@@ -1,0 +1,107 @@
+// NutriLens AI — database schema. Mirrors DATABASE.md (Level 1).
+// The connection URL comes from DATABASE_URL (see prisma.config.ts and .env.example).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Account and optional personal preferences.
+model User {
+  id              String   @id @default(uuid()) @db.Uuid
+  name            String
+  email           String   @unique
+  food_preference String?
+  home_region     String?
+  age             Int?
+  height_cm       Decimal? @db.Decimal(5, 1)
+  weight_kg       Decimal? @db.Decimal(5, 1)
+  activity_level  String?
+  goal            String?
+  created_at      DateTime @default(now()) @db.Timestamptz(3)
+
+  meals Meal[]
+
+  @@map("users")
+}
+
+/// Supported Indian dishes. Nutrition comes from a trusted reference, never from AI.
+model Food {
+  id                String   @id @default(uuid()) @db.Uuid
+  name              String   @unique
+  aliases           String[] @default([])
+  region            String?
+  calories_per_100g Decimal  @db.Decimal(7, 2)
+  protein_per_100g  Decimal  @db.Decimal(7, 2)
+  carbs_per_100g    Decimal  @db.Decimal(7, 2)
+  fat_per_100g      Decimal  @db.Decimal(7, 2)
+  fibre_per_100g    Decimal  @db.Decimal(7, 2)
+  data_source       String
+
+  portions   FoodPortion[]
+  meal_items MealItem[]
+
+  @@map("foods")
+}
+
+/// Familiar measures for a food (roti, katori, piece, glass…).
+model FoodPortion {
+  id             String  @id @default(uuid()) @db.Uuid
+  food_id        String  @db.Uuid
+  unit           String
+  grams_per_unit Decimal @db.Decimal(7, 2)
+
+  food       Food       @relation(fields: [food_id], references: [id], onDelete: Cascade)
+  meal_items MealItem[]
+
+  @@unique([food_id, unit])
+  @@map("food_portions")
+}
+
+/// One meal photo at a point in time.
+model Meal {
+  id         String   @id @default(uuid()) @db.Uuid
+  user_id    String   @db.Uuid
+  photo_url  String
+  meal_type  String
+  eaten_at   DateTime @db.Timestamptz(3)
+  status     String   @default("pending")
+  created_at DateTime @default(now()) @db.Timestamptz(3)
+
+  user  User       @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  items MealItem[]
+
+  @@index([user_id, eaten_at])
+  @@map("meals")
+}
+
+/// One food on a meal, with user corrections and a nutrition snapshot taken at save time.
+/// Deleting a Meal deletes its items. Deleting a Food keeps past items (food_id becomes null).
+model MealItem {
+  id              String   @id @default(uuid()) @db.Uuid
+  meal_id         String   @db.Uuid
+  position        Int      @default(0) // display order on the meal
+  food_id         String?  @db.Uuid
+  label           String
+  portion_id      String?  @db.Uuid
+  quantity        Decimal  @db.Decimal(6, 2)
+  estimated_grams Decimal? @db.Decimal(8, 2)
+  confidence      Decimal? @db.Decimal(4, 3)
+  is_user_edited  Boolean  @default(false)
+  calories        Decimal? @db.Decimal(8, 2)
+  protein_g       Decimal? @db.Decimal(7, 2)
+  carbs_g         Decimal? @db.Decimal(7, 2)
+  fat_g           Decimal? @db.Decimal(7, 2)
+  fibre_g         Decimal? @db.Decimal(7, 2)
+
+  meal    Meal         @relation(fields: [meal_id], references: [id], onDelete: Cascade)
+  food    Food?        @relation(fields: [food_id], references: [id], onDelete: SetNull)
+  portion FoodPortion? @relation(fields: [portion_id], references: [id], onDelete: SetNull)
+
+  @@index([meal_id, position])
+  @@map("meal_items")
+}

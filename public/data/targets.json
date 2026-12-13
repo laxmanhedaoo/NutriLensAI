@@ -1,0 +1,27 @@
+{
+  "disclaimer": "General estimates for an average adult. Not medical advice.",
+  "by_goal": {
+    "lose": {
+      "calories": 1600,
+      "protein_g": 60,
+      "carbs_g": 220,
+      "fat_g": 48,
+      "fibre_g": 30
+    },
+    "maintain": {
+      "calories": 1900,
+      "protein_g": 60,
+      "carbs_g": 261,
+      "fat_g": 57,
+      "fibre_g": 30
+    },
+    "gain": {
+      "calories": 2300,
+      "protein_g": 75,
+      "carbs_g": 316,
+      "fat_g": 69,
+      "fibre_g": 30
+    }
+  },
+  "default_goal": "maintain"
+}
